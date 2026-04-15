@@ -1,4 +1,3 @@
-from . import _version
 from . import autoviz
 from . import models
 
@@ -10,4 +9,3 @@ VegaLiteSpec = models.VegaLiteSpec
 VisualizeResult = models.VisualizeResult
 VisualizationParameters = models.VisualizationParameters
 VisualizationRequest = models.VisualizationRequest
-__version__ = _version.__version__
