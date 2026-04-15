@@ -1,0 +1,1 @@
+The gaps index is computed using an algorithm of Wainer and Schacht based on work by John Tukey (Wainer, H. and Schacht, Psychometrika, 43, 2, 203-12.) Histograms with gaps can indicate a mixture of two or more distributions based on possible subgroups not necessarily characterized in the dataset.

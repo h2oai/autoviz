@@ -1,0 +1,98 @@
+REQUIRED AND OPTIONAL JSON INPUT
+
+<digits> : number of decimal digits in numeric output (0 < digits < 12, default = 3)
+<varname> : column name
+<data> : false (omit data, default option for Stats) or true (include data in output JSON)
+<nbars> : 0 < integer number of histogram bars < number of rows
+<dots> : 0 < integer maximum number of dots in a stack < nRows (default = 50)
+<alpha> : critical value for significance (0 < alpha < .5)
+<bandwidth> : 0.0 < bandwidth < 1.0 (default = .75)
+<matrix> : "symmetric" or "rectangular"
+<normalize> : true if data are normalized to (0,1) interval, false if not (default option)
+<permute> : true if columns are permuted (and rows if heatmap) to simple structure, false if not (default option) 
+<timesubtype> : "acf" (autocorrelation plot) or "pacf" (partial autocorrelation plot) or "ccf" (cross correlation plot)
+            "ccf" option requires a y_variable_name
+<ptype> : "quantile_plot" or "probability_plot"
+<distribution> : "normal" or "uniform"
+<components> : 0 < integer number of components < number of columns
+<missing> : true if heatmap is based on missing values only
+<#> : positive integer
+
+In examples below, optional parameters are ones not found in required list
+
+Statistics
+required:"graphic":{"type":"stats"}
+optional:"graphic":{"type":"stats","parameters":{"data":<data>,"digits":<digits>}}
+
+Scatterplots
+required:"graphic":{"type":"scatterplot","parameters":{"x_variable_name":"<varname>","y_variable_name":"<varname>"}}
+optional:"graphic":{"type":"scatterplot","parameters":{"x_variable_name":"<varname>","y_variable_name":"<varname>","digits":<digits>}}
+
+Parallel Coordinates Plots
+required:"graphic":{"type":"parallel_coordinates_plot"
+optional:"graphic":{"type":"parallel_coordinates_plot","parameters":{"variable_names":["<varname>","<varname>", ...],"digits":<digits>}}
+
+Histobars
+required:"graphic":{"type":"histobar"}
+
+Histograms
+required:"graphic":{"type":"histogram","parameters":{"variable_name":"<varname>"}}
+optional:"graphic":{"type":"histogram","parameters":{"variable_name":"<varname>","number_of_bars":<nbars>,"digits":<digits>}}
+
+Pie Charts
+required:"graphic":{"type":"pie_chart","parameters":{"variable_name":"<varname>"}}
+optional:"graphic":{"type":"pie_chart","parameters":{"variable_name":"<varname>","digits":<digits>}}
+
+Bar Charts
+/* returns count per bar */
+required:"graphic":{"type":"bar_chart","parameters":{"variable_name":"<varname>"}}
+/* returns stack or clustered bar chart with mean of each y variable as height of bar and bars are sorted by height*/
+optional:"graphic":{"type":"bar_chart","parameters":{"x_variable_name":"<varname>","y_variable_names":"<varnames>","sort":true,"digits":<digits>}}
+
+Box Plots
+required:"graphic":{"type":"boxplot","parameters":{"variable_name":"<varname>"}}
+optional:"graphic":{"type":"boxplot","parameters":{"variable_name":"<varname>","group_variable_name":"<varname>","digits":<digits>}}
+
+Dot Plots
+required:"graphic":{"type":"dotplot","parameters":{"variable_name":"<varname>"}}
+optional:"graphic":{"type":"dotplot","parameters":{"variable_name":"<varname>","maximum_number_of_dots":<dots>,"digits":<digits>}}
+
+Outliers
+required:"graphic": {"type": "outliers"}
+optional:"graphic": {"type": "outliers","parameters":{"variable_names":["<varname>","<varname>", ...],"alpha":<alpha>}}
+
+Linear Regression
+required:"graphic":{"type":"linear_regression","parameters":{"x_variable_name":"<varname>","y_variable_name":"<varname>"}}
+optional:"graphic":{"type":"linear_regression","parameters":{"x_variable_name":"<varname>","y_variable_name":"<varname>","digits":<digits>}}
+
+Loess Regression
+required:"graphic":{"type":"linear_regression","parameters":{"x_variable_name":"<varname>","y_variable_name":"<varname>"}}
+optional:"graphic":{"type":"loess_regression","parameters":{"x_variable_name":"<varname>","y_variable_name":"<varname>","bandwidth" :<bandwidth>,"digits":<digits>}}
+
+Heatmaps
+required:"graphic":{"type":"heatmap"}}
+optional:"graphic":{"type":"heatmap","parameters":{"matrix_type":"<matrix>","digits":<digits>,"normalize":<normalize>,"permute":<permute>, "missing":<missing>}}
+
+Networks
+required:"graphic":{"type":"network"}}
+optional:"graphic": {"type":"network","parameters":{"digits":<digits>}}
+
+Time Series Plots
+required:"graphic":{"type":"series_plot","parameters":{"x_variable_name":"<varname>"}}
+optional:"graphic":{"type":"series_plot","parameters":{"subtype":"<timesubtype>","x_variable_name":"<varname>","y_variable_name":"<varname>","digits":<digits>}}
+
+Distribution Plots
+required:"graphic":{"type":"distribution_plot","parameters":{"x_variable_name":"<varname>"}}
+optional:"graphic":{"type":"distribution_plot","parameters":{"subtype": <ptype>,"x_variable_name":"<varname>","y_variable_name":"<varname>","distribution":<distribution>,"digits":<digits>}}
+
+Principal Components Plots
+required:"graphic":{"type":"principal_components_plot"}}
+optional:"graphic":{"type":"principal_components_plot"},"parameters":{"number_of_components":<components>,"digits":<digits>}}
+
+Table Plots
+required:"graphic":{"type":"table_plot"}}
+optional:"graphic":{"type":"table_plot","parameters":{"variable_names":["<varname>","<varname>", ...],"sort_variable_name":"<varname, default is first column name>","number_of_bars":<nbars>,"permute":<permute>,"digits":<digits>}}
+
+AutoViz
+required:"graphic":{"type":"autoviz"}}
+optional:"graphic":{"type":"autoviz","parameters":{"maximum_number_of_plots":<#>}}

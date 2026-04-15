@@ -1,0 +1,47 @@
+buildscript {
+    repositories {
+        gradlePluginPortal()
+    }
+    dependencies {
+        classpath 'io.github.mas0061.jacoco-coverage-console:io.github.mas0061.jacoco-coverage-console.gradle.plugin:1.0.0'
+    }
+}
+
+ext {
+    publishedProjects = [
+        project("autoviz-library"),
+        project("autoviz-integrated")
+    ]
+
+    artifactNamePrefix = 'autoviz'
+
+    isSnapshot = version.endsWith("-SNAPSHOT")
+}
+
+subprojects {
+    apply plugin: 'java'
+    apply plugin: 'maven-publish'
+
+    group = 'ai.h2o'
+
+    if (project in publishedProjects) {
+        apply from: "$rootDir/gradle/publish.gradle"
+    }
+
+    java {
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
+    }
+
+    repositories {
+        mavenCentral()
+        maven {
+            url = "https://repository.cloudera.com/artifactory/cloudera-repos/"
+        }
+    }
+
+    dependencyLocking {
+        lockAllConfigurations()
+        lockMode = LockMode.STRICT
+    }
+}

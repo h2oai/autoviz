@@ -1,0 +1,69 @@
+apply plugin: 'java'
+apply plugin: 'maven-publish'
+apply plugin: 'signing'
+
+java {
+    withSourcesJar()
+}
+
+signing {
+    required = { !isSnapshot }
+    sign publishing.publications
+}
+
+publishing {
+    publications {
+        mavenAll(MavenPublication) {
+            artifactId = project.name
+
+            from components.java
+
+            pom {
+                name = project.name
+                description = project.description
+                url = 'https://github.com/h2oai/autoviz'
+                inceptionYear = '2022'
+
+                organization {
+                    name = 'H2O.ai'
+                    url = 'http://h2o.ai/'
+                }
+
+                licenses {
+                    license {
+                        name = 'Apache License 2.0'
+                        url = 'https://www.apache.org/licenses/LICENSE-2.0'
+                        distribution = 'repo'
+                    }
+                }
+
+                scm {
+                    url = 'https://github.com/h2oai/autoviz'
+                    connection = 'scm:git:https://github.com/h2oai/autoviz.git'
+                    developerConnection = 'scm:git:git@github.com:h2oai/autoviz.git'
+                }
+
+                issueManagement {
+                    system = 'Github'
+                    url = 'https://github.com/h2oai/autoviz'
+                }
+
+                developers {
+                    developer {
+                        id = 'oss'
+                        name = 'Open Source Google Group'
+                        email = 'https://groups.google.com/forum/#!forum/h2ostream'
+                    }
+                }
+            }
+        }
+    }
+
+    repositories {
+        maven {
+            name = "LocalRepo"
+            url = "$rootDir/build/repo"
+        }
+
+    }
+}

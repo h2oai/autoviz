@@ -1,0 +1,102 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "h2o_autoviz"
+description = "Leland Wilkinson's Autoviz Python Library"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+keywords = []
+authors = [
+  { name = "H2O.ai", email = "support@h2o.ai" },
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+
+    "Intended Audience :: Education",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Customer Service",
+
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Topic :: Scientific/Engineering :: Visualization",
+
+    "License :: OSI Approved :: Apache Software License",
+
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+dependencies = [
+  "JPype1~=1.6.0",
+]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+viz = ["altair>=5.5.0,<6"]
+export = ["altair>=5.5.0,<6", "vl-convert-python>=1.3.0"]
+
+[project.urls]
+Documentation = "https://github.com/h2oai/autoviz#readme"
+Issues = "https://github.com/h2oai/autoviz/issues"
+Source = "https://github.com/h2oai/autoviz"
+
+[dependency-groups]
+test = [
+    "pytest>=9.0.3,<10",
+    "pytest-cov>=7.1.0",
+    "coverage>=7.13.0",
+]
+lint = [
+    "ruff>=0.15.8",
+    "ty>=0.0.27",
+]
+
+[tool.hatch.version]
+path = "h2o_autoviz/_version.py"
+pattern = "__version__ = ['\"](?P<version>.*)['\"]"
+
+[tool.coverage.run]
+branch = true
+parallel = true
+omit = [
+  "h2o_autoviz/__about__.py",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+  "no cov",
+  "if __name__ == .__main__.:",
+  "if TYPE_CHECKING:",
+]
+
+[tool.hatch.build.targets.wheel.force-include]
+"libs" = "h2o_autoviz/libs"
+
+[tool.hatch.build.targets.wheel]
+packages = ["h2o_autoviz"]
+
+[tool.ruff]
+lint.extend-select = ["I", "B", "A", "ERA"]
+line-length = 88
+src = ["h2o_autoviz", "tests"]
+target-version = "py311"
+
+[tool.ruff.lint.isort]
+case-sensitive = false
+force-single-line = true
+force-sort-within-sections = true
+known-first-party = ["h2o_autoviz", "tests"]
+order-by-type = false
+relative-imports-order = "closest-to-furthest"
+section-order = ["future", "standard-library", "third-party", "first-party", "local-folder"]
+
+[tool.ty.rules]
+empty-body = "warn"
+
+[tool.pytest.ini_options]

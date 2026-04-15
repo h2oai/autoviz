@@ -1,0 +1,413 @@
+{
+  "__meta": {
+    "schema_version": 3,
+    "schema_name": "FramesV3",
+    "schema_type": "Frames"
+  },
+  "_exclude_fields": "",
+  "row_offset": 0,
+  "row_count": 0,
+  "column_offset": 0,
+  "column_count": 0,
+  "job": null,
+  "frames": [
+    {
+      "__meta": {
+        "schema_version": 3,
+        "schema_name": "FrameV3",
+        "schema_type": "Frame"
+      },
+      "_exclude_fields": "",
+      "frame_id": {
+        "__meta": {
+          "schema_version": 3,
+          "schema_name": "FrameKeyV3",
+          "schema_type": "Key<Frame>"
+        },
+        "name": "prediction-9d6f23f3-45c2-4e1f-a48e-393b1b7de6db",
+        "type": "Key<Frame>",
+        "URL": "\/3\/Frames\/prediction-9d6f23f3-45c2-4e1f-a48e-393b1b7de6db"
+      },
+      "byte_size": 3684,
+      "is_text": false,
+      "row_offset": 0,
+      "row_count": 100,
+      "column_offset": 0,
+      "column_count": 1,
+      "total_column_count": 1,
+      "checksum": 8.9557495886408e+18,
+      "rows": 452,
+      "num_columns": 1,
+      "default_percentiles": [
+        0.001,
+        0.01,
+        0.1,
+        0.2,
+        0.25,
+        0.3,
+        0.33333333333333,
+        0.4,
+        0.5,
+        0.6,
+        0.66666666666667,
+        0.7,
+        0.75,
+        0.8,
+        0.9,
+        0.99,
+        0.999
+      ],
+      "columns": [
+        {
+          "__meta": {
+            "schema_version": 3,
+            "schema_name": "ColV3",
+            "schema_type": "Vec"
+          },
+          "label": "predict",
+          "missing_count": 0,
+          "zero_count": 0,
+          "positive_infinity_count": 0,
+          "negative_infinity_count": 0,
+          "mins": [
+            5.9485778705077,
+            6.5711553887324,
+            8.1140897543029,
+            8.1148814082937,
+            9.078154018973
+          ],
+          "maxs": [
+            75.709850449939,
+            73.971617993792,
+            72.575191509803,
+            70.701314438959,
+            70.553485703547
+          ],
+          "mean": 46.471239363416,
+          "sigma": 13.540596664047,
+          "type": "real",
+          "domain": null,
+          "domain_cardinality": 0,
+          "data": [
+            72.575191509803,
+            54.706360068996,
+            51.528233331521,
+            51.827598598679,
+            69.174788725455,
+            9.078154018973,
+            38.527233344396,
+            47.928115096767,
+            49.543233354469,
+            45.931433346947,
+            58.266640868862,
+            48.489732039054,
+            53.328456808706,
+            32.855514292498,
+            46.839512620945,
+            36.790515382667,
+            42.613872256954,
+            42.738172207852,
+            66.513759125848,
+            56.950062950035,
+            30.88324612089,
+            41.005463291784,
+            43.268835787554,
+            54.694380194773,
+            40.106088247974,
+            51.854231846412,
+            28.56833975798,
+            35.075298127611,
+            60.387704384406,
+            52.469232988437,
+            53.996624824484,
+            55.935298469742,
+            46.60323780485,
+            50.267578315814,
+            59.984668348809,
+            36.954073985,
+            50.329161197771,
+            40.268256184538,
+            56.686468590875,
+            52.222718936284,
+            43.190334823807,
+            46.604804878016,
+            37.986571294148,
+            32.763065603455,
+            45.832599057243,
+            68.675816845973,
+            69.98881651171,
+            41.321013023038,
+            47.660972614665,
+            46.748752442081,
+            66.977254656036,
+            35.238903161962,
+            39.721881967862,
+            30.769225296457,
+            55.680770126064,
+            58.70799216338,
+            34.933604557891,
+            41.794246946354,
+            52.617309358795,
+            38.084482011278,
+            11.180635017236,
+            29.324667093237,
+            37.554541920205,
+            31.250471305926,
+            43.691188103412,
+            45.531211976786,
+            55.51459210821,
+            31.539177146633,
+            46.307269458552,
+            60.435635772427,
+            46.405674603661,
+            45.715512034376,
+            34.61763939111,
+            50.877760154088,
+            37.610253368397,
+            34.264192162906,
+            47.226614710768,
+            43.25571578451,
+            53.922036728715,
+            67.280757290204,
+            43.053965491136,
+            47.355727490862,
+            65.842874091943,
+            48.260759119769,
+            58.374807101567,
+            67.412424770077,
+            24.429181364258,
+            42.786576657449,
+            65.970621204362,
+            66.481146043525,
+            51.13314628311,
+            61.917511683782,
+            60.031938654263,
+            59.208166879495,
+            27.736197349508,
+            59.216403414388,
+            31.490685534556,
+            36.137006905754,
+            51.329082560618,
+            39.53677689739
+          ],
+          "string_data": null,
+          "precision": -1,
+          "histogram_bins": null,
+          "histogram_base": 0,
+          "histogram_stride": 0,
+          "percentiles": null
+        }
+      ],
+      "compatible_models": null,
+      "chunk_summary": {
+        "__meta": {
+          "schema_version": 3,
+          "schema_name": "TwoDimTableV3",
+          "schema_type": "TwoDimTable"
+        },
+        "name": "Chunk compression summary",
+        "description": "",
+        "columns": [
+          {
+            "__meta": {
+              "schema_version": -1,
+              "schema_name": "ColumnSpecsBase",
+              "schema_type": "Iced"
+            },
+            "name": "chunk_type",
+            "type": "string",
+            "format": "%8s",
+            "description": "Chunk Type"
+          },
+          {
+            "__meta": {
+              "schema_version": -1,
+              "schema_name": "ColumnSpecsBase",
+              "schema_type": "Iced"
+            },
+            "name": "chunk_name",
+            "type": "string",
+            "format": "%s",
+            "description": "Chunk Name"
+          },
+          {
+            "__meta": {
+              "schema_version": -1,
+              "schema_name": "ColumnSpecsBase",
+              "schema_type": "Iced"
+            },
+            "name": "count",
+            "type": "int",
+            "format": "%10d",
+            "description": "Count"
+          },
+          {
+            "__meta": {
+              "schema_version": -1,
+              "schema_name": "ColumnSpecsBase",
+              "schema_type": "Iced"
+            },
+            "name": "count_percentage",
+            "type": "float",
+            "format": "%10.3f %%",
+            "description": "Count Percentage"
+          },
+          {
+            "__meta": {
+              "schema_version": -1,
+              "schema_name": "ColumnSpecsBase",
+              "schema_type": "Iced"
+            },
+            "name": "size",
+            "type": "string",
+            "format": "%10s",
+            "description": "Size"
+          },
+          {
+            "__meta": {
+              "schema_version": -1,
+              "schema_name": "ColumnSpecsBase",
+              "schema_type": "Iced"
+            },
+            "name": "size_percentage",
+            "type": "float",
+            "format": "%10.3f %%",
+            "description": "Size Percentage"
+          }
+        ],
+        "rowcount": 1,
+        "data": [
+          [
+            "C8D"
+          ],
+          [
+            "64-bit Reals"
+          ],
+          [
+            1
+          ],
+          [
+            100
+          ],
+          [
+            "    3.6 KB"
+          ],
+          [
+            100
+          ]
+        ]
+      },
+      "distribution_summary": {
+        "__meta": {
+          "schema_version": 3,
+          "schema_name": "TwoDimTableV3",
+          "schema_type": "TwoDimTable"
+        },
+        "name": "Frame distribution summary",
+        "description": "",
+        "columns": [
+          {
+            "__meta": {
+              "schema_version": -1,
+              "schema_name": "ColumnSpecsBase",
+              "schema_type": "Iced"
+            },
+            "name": "",
+            "type": "string",
+            "format": "%s",
+            "description": ""
+          },
+          {
+            "__meta": {
+              "schema_version": -1,
+              "schema_name": "ColumnSpecsBase",
+              "schema_type": "Iced"
+            },
+            "name": "size",
+            "type": "string",
+            "format": "%s",
+            "description": "Size"
+          },
+          {
+            "__meta": {
+              "schema_version": -1,
+              "schema_name": "ColumnSpecsBase",
+              "schema_type": "Iced"
+            },
+            "name": "number_of_rows",
+            "type": "float",
+            "format": "%f",
+            "description": "Number of Rows"
+          },
+          {
+            "__meta": {
+              "schema_version": -1,
+              "schema_name": "ColumnSpecsBase",
+              "schema_type": "Iced"
+            },
+            "name": "number_of_chunks_per_column",
+            "type": "float",
+            "format": "%f",
+            "description": "Number of Chunks per Column"
+          },
+          {
+            "__meta": {
+              "schema_version": -1,
+              "schema_name": "ColumnSpecsBase",
+              "schema_type": "Iced"
+            },
+            "name": "number_of_chunks",
+            "type": "float",
+            "format": "%f",
+            "description": "Number of Chunks"
+          }
+        ],
+        "rowcount": 6,
+        "data": [
+          [
+            "172.16.2.26:54321",
+            "mean",
+            "min",
+            "max",
+            "stddev",
+            "total"
+          ],
+          [
+            "    3.6 KB",
+            "    3.6 KB",
+            "    3.6 KB",
+            "    3.6 KB",
+            "      0  B",
+            "    3.6 KB"
+          ],
+          [
+            452,
+            452,
+            452,
+            452,
+            0,
+            452
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            0,
+            1
+          ]
+        ]
+      }
+    }
+  ],
+  "compatible_models": null,
+  "domain": null
+}

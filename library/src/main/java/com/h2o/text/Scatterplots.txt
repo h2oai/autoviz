@@ -1,0 +1,1 @@
+Scatterplots represent values of two variables (y and x) in a frame containing one point for each row of the input sample data. They are useful for analyzing the joint distribution of two variables.

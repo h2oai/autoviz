@@ -1,0 +1,62 @@
+plugins {
+    id 'application'
+    id 'com.gradleup.shadow' version '8.3.6'
+}
+
+description = """Autoviz Webserver"""
+
+application {
+    mainClass = 'ai.h2o.autoviz.server.Server'
+}
+
+dependencies {
+    implementation project(':autoviz-library')
+    implementation 'com.google.code.gson:gson:2.12.1'
+    implementation 'org.apache.commons:commons-lang3:3.17.0'
+    implementation 'commons-cli:commons-cli:1.9.0'
+    implementation 'org.apache.logging.log4j:log4j-core:2.24.3'
+    implementation 'org.apache.logging.log4j:log4j-api:2.24.3'
+    testImplementation 'com.jayway.jsonpath:json-path-assert:2.9.0'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20250107'
+}
+
+configurations {
+    implementation.exclude module: 'mockito-all'
+    implementation.exclude module: 'zookeeper'
+    implementation.exclude module: 'javax.mail.glassfish'
+}
+
+shadowJar {
+    mergeServiceFiles()
+    exclude 'META-INF/*.DSA'
+    exclude 'META-INF/*.SF'
+    archiveFileName = "autoviz.${archiveExtension.get()}"
+    manifest {
+        attributes('Main-Class': 'ai.h2o.autoviz.server.Server',
+                'Implementation-Version': version,
+                'Implementation-Title': 'Autoviz webserver',
+                'Implementation-Vendor': 'H2O.ai')
+    }
+    destinationDirectory.set(file("$rootDir/dist"))
+}
+
+task pythonLib(type: Copy, dependsOn: shadowJar) {
+    from("$rootDir/dist")
+    into("$rootDir/py/libs")
+    include('*.jar')
+}
+
+tasks.named('run') {
+    if (project.hasProperty('jvmArgs')) {
+        jvmArgs project.jvmArgs.split('\\s+')
+    }
+}
+
+artifacts {
+    archives shadowJar
+}
+
+jar.dependsOn shadowJar
+jar.dependsOn pythonLib
+jar.destinationDirectory.set(file("$rootDir/dist"))

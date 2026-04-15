@@ -1,0 +1,1 @@
+A Parallel Coordinates Plot is a graph used for comparing multiple variables. Each variable has its own vertical axis in the plot. Each profile connects the values on the axes for a single observation.  If the data contain clusters, these profiles will be colored by their cluster number. 

@@ -1,0 +1,1 @@
+A histogram is a graphical display of data using bars of different heights. In a histogram, each bar groups numbers into ranges via its width. Taller bars show that more data falls in their range. A histogram is a popular way to display the shape and spread of a continuous variable.

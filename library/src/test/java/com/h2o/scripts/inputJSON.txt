@@ -1,0 +1,35 @@
+{"data":{"uri":"src/test/java/com/h2o/data/wine.csv"},"graphic":{"type":"parallel_coordinates_plot","parameters":{"json_dialect" : "Vega","transpose" :false, "permute":true, "cluster":true}}}
+{"data":{"uri":"src/test/java/com/h2o/data/adultData.csv"},"graphic":{"type":"pie_chart","parameters":{"json_dialect" : "Vega","variable_name":"occupation$"}}}
+{"data":{"uri":"src/test/java/com/h2o/data/credit_card.csv"},"graphic":{"type":"histogram","parameters":{"json_dialect" : "Vega", "variable_name":"AGE"}}}
+{"data":{"uri":"src/test/java/com/h2o/data/adultData.csv"},"graphic":{"type":"scatterplot","parameters":{"json_dialect" : "Vega", "y_variable_name":"age","x_variable_name":"hours_per_week"}}}
+{"data":{"uri":"src/test/java/com/h2o/data/adultData.csv"},"graphic":{"type":"bar_chart","parameters":{"json_dialect" : "Vega","x_variable_name":"occupation$", "transpose" :true, "mark":"bar"}}}
+{"data":{"uri":"src/test/java/com/h2o/data/adultData.csv"},"graphic":{"type":"bar_chart","parameters":{"json_dialect" : "Vega","x_variable_name":"occupation$", "transpose" :true, "mark":"area"}}}
+{"data":{"uri":"src/test/java/com/h2o/data/adultData.csv"},"graphic":{"type":"bar_chart","parameters":{"json_dialect" : "Vega","x_variable_name":"occupation$", "transpose" :true, "mark":"point"}}}
+{"data":{"uri":"src/test/java/com/h2o/data/iris.csv"},"graphic":{"type":"parallel_coordinates_plot","parameters":{"json_dialect" : "Vega","transpose" :false, "permute":true, "cluster":true}}}
+{"data":{"uri":"src/test/java/com/h2o/data/crimeData.csv"},"graphic":{"type":"heatmap","parameters":{"json_dialect" : "Vega","matrix_type":"rectangular", "permute":true, "transpose":false}}}
+{"data":{"uri":"src/test/java/com/h2o/data/crimeData.csv"},"graphic":{"type":"heatmap","parameters":{"json_dialect" : "Vega","matrix_type":"symmetric", "permute":false}}}
+{"data":{"uri":"src/test/java/com/h2o/data/crimeData.csv"},"graphic":{"type":"heatmap","parameters":{"json_dialect" : "Vega","matrix_type":"symmetric", "permute":true}}}
+{"data":{"uri":"src/test/java/com/h2o/data/credit_card.csv"},"graphic":{"type":"principal_components_plot","parameters":{"json_dialect" : "Vega", "cluster":true}}}
+{"data":{"uri":"src/test/java/com/h2o/data/adultData.csv"},"graphic":{"type":"boxplot","parameters":{"json_dialect" : "Vega","variable_name":"hours_per_week", "group_variable_name":"occupation$", "transpose":true}}}
+{"data":{"uri":"src/test/java/com/h2o/data/adultData.csv"},"graphic":{"type":"linear_regression","parameters":{"json_dialect" : "Vega","y_variable_name":"age","x_variable_name":"hours_per_week"}}}
+{"data":{"uri":"src/test/java/com/h2o/data/adultData.csv"},"graphic":{"type":"loess_regression","parameters":{"json_dialect" : "Vega","y_variable_name":"age","x_variable_name":"hours_per_week", "bandwidth":.3}}}
+{"data":{"uri":"src/test/java/com/h2o/data/adultData.csv"},"graphic":{"type":"dotplot","parameters":{"json_dialect" : "Vega", "variable_name":"hours_per_week"}}}
+{"data":{"uri":"src/test/java/com/h2o/scripts/testJSON.json"},"graphic": {"type":"distribution_plot","parameters": {"json_dialect" : "Vega", "subtype": "quantile_plot","x_variable_name":"ORIGINAL_COMBINED_LOAN_TO_VALUE","y_variable_name":"ORIGINAL_INTEREST_RATE"}}}
+{"data":{"uri":"src/test/java/com/h2o/scripts/testJSON.json"},"graphic": {"type":"distribution_plot","parameters": {"json_dialect" : "Vega","subtype": "probability_plot","x_variable_name":"ORIGINAL_COMBINED_LOAN_TO_VALUE", "distribution":"normal"}}}
+{"data":{"uri":"src/test/java/com/h2o/scripts/testJSON.json"},"graphic": {"type":"distribution_plot","parameters": {"json_dialect" : "Vega", "subtype": "probability_plot","x_variable_name":"ORIGINAL_COMBINED_LOAN_TO_VALUE", "distribution":"uniform"}}}
+{"data":{"uri":"src/test/java/com/h2o/data/adultData.csv"},"graphic": {"type":"distribution_plot","parameters": {"json_dialect" : "Vega","subtype": "probability_plot","x_variable_name":"hours_per_week", "distribution":"normal"}}}
+{"data":{"uri":"src/test/java/com/h2o/data/crimeData.csv"},"graphic":{"type":"scatterplot_Matrix","parameters":{"json_dialect" : "Vega"}}}
+{"data":{"uri":"src/test/java/com/h2o/data/crimeData.csv"},"graphic":{"type":"linear_regression","parameters":{"json_dialect" : "Vega","x_variable_name":"Murder","y_variable_name":"Rape"}}}
+{"data":{"uri":"src/test/java/com/h2o/data/crimeData.csv"},"graphic":{"type":"loess_regression","parameters":{"json_dialect" : "Vega","x_variable_name":"Murder","y_variable_name":"Rape"}}}
+{"data":{"uri":"src/test/java/com/h2o/data/nastyData.csv"},"graphic":{"type":"loess_regression","parameters":{"json_dialect" : "Vega","x_variable_name":"x","y_variable_name":"big"}}}
+{"data":{"uri":"src/test/java/com/h2o/data/nastyData.csv"},"graphic":{"type":"network"}}
+{"data":{"uri":"src/test/java/com/h2o/data/nastyData.csv"},"graphic":{"type":"autocorrelation_plot","parameters":{"subtype":"acf", "x_variable_name":"x"}}}
+{"data":{"uri":"src/test/java/com/h2o/data/nastyData.csv"},"graphic":{"type":"autocorrelation_plot","parameters":{"subtype":"pacf", "x_variable_name":"x"}}}
+{"data":{"uri":"src/test/java/com/h2o/data/nastyData.csv"},"graphic":{"type":"autocorrelation_plot","parameters":{"subtype":"ccf", "x_variable_name":"x","y_variable_name":"zero"}}}
+{"data":{"uri":"src/test/java/com/h2o/data/clusters.csv"},"graphic":{"type":"autoviz"}}
+//{"data":{"uri":"src/test/java/com/h2o/data/wine.csv"},"graphic":{"type":"autoviz"}}
+{"data":{"uri":"src/test/java/com/h2o/data/adultData.csv"},"graphic":{"type":"autoviz"}}
+{"data":{"uri":"src/test/java/com/h2o/data/baseball.csv"},"graphic":{"type":"autoviz"}}
+{"data":{"uri":"src/test/java/com/h2o/data/credit_card.csv"},"graphic":{"type": "autoviz"}}
+{"data":{"uri":"src/test/java/com/h2o/data/credit_card.csv"},"graphic":{"type":"transformations"}}
+{"data":{"uri":"src/test/java/com/h2o/data/sleep.csv"},"graphic":{"type":"transformations"}}

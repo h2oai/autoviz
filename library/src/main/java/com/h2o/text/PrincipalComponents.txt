@@ -1,0 +1,1 @@
+Principal components project a high-dimensional collection of variables onto a low-dimensional set of orthogonal (right-angles between them) additive components. The projection is computed such that each component, starting with the first, has maximum variance.

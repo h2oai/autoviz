@@ -1,0 +1,8 @@
+rootProject.name = 'autoviz'
+
+include 'library'
+include 'integrated'
+
+rootProject.children.each { project ->
+    project.name = rootProject.name + "-" + project.name
+}

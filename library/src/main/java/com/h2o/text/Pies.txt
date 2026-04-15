@@ -1,0 +1,1 @@
+A pie chart represents proportions of values on a variable as slices in a circular pie. It is popularly used to represent, for example, budget allocations and proportions among subsamples in a survey.
