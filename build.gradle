@@ -7,6 +7,23 @@ buildscript {
     }
 }
 
+plugins {
+    id 'com.palantir.git-version' version '3.1.0'
+}
+
+try {
+    def details = versionDetails()
+    if (details.lastTag?.matches('v\\d+\\..*')) {
+        def base = details.lastTag.replaceFirst('^v', '')
+        def gitVer = details.commitDistance == 0 ? base : "${base}-SNAPSHOT"
+        allprojects { version = gitVer }
+    } else {
+        allprojects { version = '0.0.0-SNAPSHOT' }
+    }
+} catch (Exception ignored) {
+    allprojects { version = '0.0.0-SNAPSHOT' }
+}
+
 ext {
     publishedProjects = [
         project("autoviz-library"),
