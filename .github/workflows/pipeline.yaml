@@ -1,0 +1,58 @@
+name: Pipeline
+
+on:
+  push:
+    branches: [main]
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+"
+      - "v[0-9]+.[0-9]+.[0-9]+-alpha.[0-9]+"
+  pull_request:
+
+jobs:
+  lint-java:
+    name: Lint Java
+    uses: ./.github/workflows/java-lint.yaml
+
+  lint-py:
+    name: Lint Python
+    uses: ./.github/workflows/py-lint.yaml
+
+  test-java:
+    name: Test Java
+    uses: ./.github/workflows/java-test.yaml
+
+  build-java:
+    name: Build Java
+    uses: ./.github/workflows/java-build.yaml
+
+  test-py:
+    name: Test Python
+    needs: build-java
+    uses: ./.github/workflows/py-test.yaml
+
+  build-py-client:
+    name: Build Python Client
+    needs: test-py
+    uses: ./.github/workflows/py-client.yaml
+
+  scan-java:
+    name: Scan Java
+    uses: ./.github/workflows/trivy-scan.yaml
+    with:
+      component: java
+
+  scan-py:
+    name: Scan Python
+    uses: ./.github/workflows/trivy-scan.yaml
+    with:
+      component: py
+
+  publish-pypi:
+    if: github.ref_type == 'tag'
+    name: Publish to PyPI
+    needs: [build-py-client, scan-py, scan-java, lint-py]
+    uses: ./.github/workflows/py-publish.yaml
+    permissions:
+      id-token: write
+    with:
+      environment: pypi

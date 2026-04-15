@@ -1,0 +1,46 @@
+name: Python Test
+
+on:
+  workflow_call:
+    inputs:
+      cache-key:
+        type: string
+        required: false
+        default: build
+
+jobs:
+  test:
+    name: Test Python
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Download Autoviz JAR
+        uses: actions/download-artifact@v4
+        with:
+          name: autoviz-jar
+          path: py/libs
+
+      - name: Install the latest version of uv
+        uses: astral-sh/setup-uv@85856786d1ce8acfbcc2f13a5f3fbd6b938f9f41 # v7.1.2
+        with:
+          python-version: 3.11
+          enable-cache: true
+          working-directory: 'py/'
+          activate-environment: 'true'
+
+      - name: Install Python 3.11
+        run: uv python install 3.11
+
+      - name: Install dependencies
+        working-directory: 'py/'
+        run: make install
+
+      - name: Test
+        run: make test-py

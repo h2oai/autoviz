@@ -1,0 +1,17 @@
+name: Vulnerability Scan
+
+on:
+  workflow_dispatch:
+
+jobs:
+  scan-java:
+    name: Scan Java
+    uses: ./.github/workflows/trivy-scan.yaml
+    with:
+      component: java
+
+  scan-py:
+    name: Scan Python
+    uses: ./.github/workflows/trivy-scan.yaml
+    with:
+      component: py

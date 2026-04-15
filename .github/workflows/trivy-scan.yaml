@@ -1,0 +1,23 @@
+name: Trivy Scan
+
+on:
+  workflow_call:
+    inputs:
+      component:
+        type: string
+        required: true
+        description: Component to scan (java or py)
+
+jobs:
+  scan:
+    name: Scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Trivy
+        run: |
+          curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/v0.69.3/contrib/install.sh | sudo sh -s -- -b /usr/local/bin v0.69.3
+
+      - name: Scan
+        run: make trivy-scan-${{ inputs.component }}
