@@ -51,8 +51,20 @@ jobs:
     if: github.ref_type == 'tag'
     name: Publish to PyPI
     needs: [build-py-client, scan-py, scan-java, lint-py]
-    uses: ./.github/workflows/py-publish.yaml
+    runs-on: ubuntu-latest
+    environment: pypi
     permissions:
       id-token: write
-    with:
-      environment: pypi
+    steps:
+      - name: Download Wheel Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: autoviz-wheel
+          path: dist/
+
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@cef221092ed1bacb1cc03d23a2d87d1d172e277b # v1.14.0
+        with:
+          verbose: true
+          print-hash: true
+          skip-existing: true
